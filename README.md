@@ -69,7 +69,7 @@ Use scripts in `verification/` for smoke and flow checks (Verilator/cocotb/forma
 
 ## Authors
 
-Om Maheshwari, Dr. Bikram Paul — IIT Mandi
+Om Maheshwari — IIT Mandi
 
 ## License
 
