@@ -1,0 +1,63 @@
+{
+  "generated_utc": "2026-04-13T08:39:05.038346+00:00",
+  "host": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.11.7",
+    "machine": "AMD64"
+  },
+  "workspace_root": "C:\\Users\\omdag\\OneDrive\\Desktop\\Xsc",
+  "tools": {
+    "python3": {
+      "cmd": "python3 --version",
+      "missing": "true"
+    },
+    "gcc_rv64": {
+      "cmd": "riscv64-linux-gnu-gcc --version",
+      "missing": "true"
+    },
+    "iverilog": {
+      "cmd": "iverilog -V",
+      "missing": "true"
+    },
+    "verilator": {
+      "cmd": "verilator --version",
+      "missing": "true"
+    },
+    "yosys": {
+      "cmd": "yosys -V",
+      "missing": "true"
+    },
+    "openroad": {
+      "cmd": "openroad -version",
+      "missing": "true"
+    },
+    "git": {
+      "cmd": "git --version",
+      "returncode": "0",
+      "stdout": "git version 2.44.0.windows.1",
+      "stderr": ""
+    }
+  },
+  "important_files": {
+    "paper\\main.tex": {
+      "sha256": "7febc595109c93fe1cb79b07836ae6b016f5b91b5b2b0de6ff56f6b5fccb59a6",
+      "size_bytes": 48179
+    },
+    "gem5\\benchmark_matrix_gem5.c": {
+      "sha256": "daf28d4fd6ddf419f00282f7f656c1e80ade106fbe4c9ea621490a797a04ef81",
+      "size_bytes": 28076
+    },
+    "gem5\\run_benchmark_matrix.py": {
+      "sha256": "4aa3b5a0593146532e9aca1191f41c686f7541628af5bfde4aefb805d2a370bd",
+      "size_bytes": 11616
+    },
+    "rtl\\xsc_pcpi_wrapper.v": {
+      "sha256": "3fc5b6c91cab30dd15d3635f5b92e36dc8cfd361ce5345fd90b69c2ed026595c",
+      "size_bytes": 8293
+    },
+    "rtl\\scc_monitor.sv": {
+      "sha256": "ec752f5a8aca9f723ddf468ec56079f580aaae4087b1e4a6fd4465f8826b18bc",
+      "size_bytes": 3301
+    }
+  }
+}

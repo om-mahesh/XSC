@@ -1,0 +1,25 @@
+#ifndef XSC_HIL_REG_MAP_H
+#define XSC_HIL_REG_MAP_H
+
+#define HIL_CTRL 0x04000000u
+#define HIL_TEST_SEL 0x04000004u
+#define HIL_ARG0 0x04000008u
+#define HIL_ARG1 0x0400000Cu
+#define HIL_ARG2 0x04000010u
+#define HIL_STATUS 0x04000014u
+#define HIL_TEST_ID 0x04000018u
+#define HIL_RESULT0 0x0400001Cu
+#define HIL_RESULT1 0x04000020u
+#define HIL_RESULT2 0x04000024u
+
+#define STAT_BUSY 0x01u
+#define STAT_DONE 0x02u
+#define STAT_PASS 0x04u
+#define STAT_FAIL 0x08u
+#define STAT_HC 0x10u
+
+#define CTRL_RESET 0x01u
+#define CTRL_START 0x02u
+#define CTRL_CLR_DONE 0x04u
+
+#endif

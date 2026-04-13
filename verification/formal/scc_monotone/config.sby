@@ -1,0 +1,11 @@
+[options]
+mode bmc
+depth 80
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -sv /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv
+read_verilog -sv /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/verification/formal/fv_scc_monotone.sv
+prep -top fv_scc_monotone

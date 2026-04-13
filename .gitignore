@@ -1,0 +1,110 @@
+# =========================
+# Core exclusions requested
+# =========================
+paper/
+*.pdf
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# =========================
+# Build / binary artifacts
+# =========================
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.bin
+*.elf
+*.hex
+*.mem
+*.vvp
+*.vcd
+*.out
+
+# =========================
+# Logs / temporary files
+# =========================
+*.log
+*.jou
+*.backup.log
+*.backup.jou
+*.tmp
+*.swp
+*.swo
+
+# =========================
+# EDA / FPGA generated dirs
+# =========================
+.Xil/
+**/.Xil/
+vivado_proj/
+**/vivado_proj/
+*.cache/
+*.hw/
+*.runs/
+*.ip_user_files/
+obj_dir/
+m5out/
+openlane/runs/
+openlane/**/runs/
+fpga/vivado_xsc/
+fpga/vivado_xsc_zynq/
+fpga/export/
+fpga/*.xpr
+xsc_zybo/
+scripts/xsc_zybo/
+vitis/
+
+# =========================
+# OS / IDE
+# =========================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.cursor/
+
+# Local experimentation / generated snapshots
+Gemini_Generated_Image_*.png
+results/
+evaluation/out/
+gem5/results/
+ol2/
+
+# Data and generated benchmark artifacts
+benchmarks/datasets/**/raw/
+benchmarks/**/*.npz
+benchmarks/**/*.zip
+**/__MACOSX/
+
+# Generated figures / reports
+evaluation/*.png
+evaluation/*.pdf
+figures/
+synth_artifacts/
+
+# Generated verification/formal/cocotb outputs
+verification/hdr_*/
+verification/**/sim_build/
+verification/**/results.xml
+verification/formal/**/model/
+verification/formal/**/engine_0/
+verification/formal/**/status*
+verification/formal/**/logfile.txt
+verification/formal/**/ERROR
+
+# Keep paper and PDFs out of git
+paper/
+*.pdf

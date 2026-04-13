@@ -1,0 +1,13 @@
+read_verilog -sv /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/include/xsc_pkg.sv
+read_verilog -sv /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/sng_unit.sv
+read_verilog -sv /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv
+read_verilog -sv /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scwt_reg.sv
+read_verilog -sv /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv
+read_verilog -sv /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/xsc_top.sv
+hierarchy -top xsc_top -check
+synth -top xsc_top -flatten
+# OpenLane trimmed lib: full no_pg TT lib aborts yosys-abc 0.33 (Scl_LibertyReadGenlib); trimmed.lib matches signoff corner subset.
+dfflibmap -liberty /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/openlane/runs/xsc_run/tmp/synthesis/trimmed.lib
+abc -liberty /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/openlane/runs/xsc_run/tmp/synthesis/trimmed.lib -fast
+stat -liberty /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/openlane/runs/xsc_run/tmp/synthesis/trimmed.lib
+write_verilog -noattr /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/synth_artifacts/xsc_mapped.v

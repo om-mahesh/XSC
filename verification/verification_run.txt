@@ -1,0 +1,58 @@
+================================================
+XSC v2 - Full Verification Run
+================================================
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/sng_unit.sv:33: syntax error
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/sng_unit.sv:33: error: Invalid module instantiation
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:145: syntax error
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:145: error: Malformed statement
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:146: syntax error
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:147: syntax error
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:147: error: Malformed statement
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:146: error: Malformed conditional expression.
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:148: syntax error
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:149: error: Invalid module item.
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:150: syntax error
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:156: error: Invalid module item.
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:157: syntax error
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:158: error: Invalid module item.
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:159: syntax error
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:165: error: Invalid module item.
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:166: syntax error
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:168: error: Invalid module item.
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:169: syntax error
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:170: error: Invalid module item.
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:171: syntax error
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv:176: error: Invalid module item.
+/tmp/tb_scdot.v:9: error: port ``en'' is not a port of dut.
+/tmp/tb_scdot.v:9: error: port ``is_acc'' is not a port of dut.
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:48: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:48: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:48: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:48: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:48: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:48: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:48: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:48: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:48: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:48: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:48: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:48: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:80: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:80: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:80: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:80: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:80: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:80: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:80: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:80: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:80: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:80: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:80: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scdot_unit.sv:80: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+2 error(s) during elaboration.
+
+================================================
+All simulations complete.
+VCD wavefiles: /tmp/tb_sng.vcd  /tmp/tb_scc.vcd  /tmp/tb_scdot.vcd
+To view: gtkwave /tmp/tb_scc.vcd &
+================================================

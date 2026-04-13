@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-04-04T20:07:01" hostname="OM-MAHESHWARI" package="scc_readonly" id="0" name="default" tests="1" errors="1" failures="0" time="3" skipped="1">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="ERROR"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+<error type="ERROR"/>
+</testcase>
+<testcase classname="default" name="Property ASSERT in fv_scc_readonly at /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/verification/formal/fv_scc_readonly.sv:56.23-57.32" time="0" type="ASSERT" location="/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/verification/formal/fv_scc_readonly.sv:56.23-57.32" id="$assert$/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/verification/formal/fv_scc_readonly.sv:56$964">
+<skipped />
+</testcase>
+<system-out>SBY 19:31:40 [scc_readonly] Removing directory '/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/verification/formal/scc_readonly'.
+SBY 19:31:40 [scc_readonly] engine_0: smtbmc z3
+SBY 19:31:40 [scc_readonly] base: starting process &quot;cd scc_readonly/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 19:31:41 [scc_readonly] base: finished (returncode=0)
+SBY 19:31:41 [scc_readonly] prep: starting process &quot;cd scc_readonly/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 19:31:41 [scc_readonly] prep: finished (returncode=0)
+SBY 19:31:41 [scc_readonly] smt2: starting process &quot;cd scc_readonly/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 19:31:42 [scc_readonly] smt2: finished (returncode=0)
+SBY 19:31:42 [scc_readonly] engine_0: starting process &quot;cd scc_readonly; yosys-smtbmc -s z3 --presat --noprogress -t 15  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 19:31:42 [scc_readonly] engine_0: ##   0:00:00  Solver: z3
+SBY 20:06:58 [scc_readonly] engine_0: Traceback (most recent call last):
+SBY 20:06:58 [scc_readonly] engine_0: File &quot;/usr/bin/yosys-smtbmc&quot;, line 454, in &lt;module&gt;
+SBY 20:06:58 [scc_readonly] engine_0: smt.write(line)
+SBY 20:06:58 [scc_readonly] engine_0: File &quot;/usr/share/yosys/smtio.py&quot;, line 496, in write
+SBY 20:06:58 [scc_readonly] engine_0: self.p_write(stmt + &quot;\n&quot;, True)
+SBY 20:06:58 [scc_readonly] engine_0: File &quot;/usr/share/yosys/smtio.py&quot;, line 365, in p_write
+SBY 20:06:58 [scc_readonly] engine_0: if flush: self.p.stdin.flush()
+SBY 20:06:58 [scc_readonly] engine_0: ^^^^^^^^^^^^^^^^^^^^
+SBY 20:06:58 [scc_readonly] engine_0: BrokenPipeError: [Errno 32] Broken pipe
+SBY 20:07:00 [scc_readonly] engine_0: finished (returncode=1)
+SBY 20:07:00 [scc_readonly] ERROR: engine_0: Engine terminated without status.
+SBY 20:07:01 [scc_readonly] summary: Elapsed clock time [H:MM:SS (secs)]: 0:37:44 (2264)
+SBY 20:07:01 [scc_readonly] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:03 (3)
+SBY 20:07:01 [scc_readonly] summary: engine_0 (smtbmc z3) did not return a status
+SBY 20:07:01 [scc_readonly] summary: engine_0 did not produce any traces
+SBY 20:07:01 [scc_readonly] DONE (ERROR, rc=16)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

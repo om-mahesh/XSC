@@ -1,0 +1,57 @@
+warn: The se.py script is deprecated. It will be removed in future releases of  gem5.
+Global frequency set at 1000000000000 ticks per second
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+src/mem/dram_interface.cc:690: warn: DRAM device capacity (8192 Mbytes) does not match the address range assigned (512 Mbytes)
+src/arch/riscv/isa.cc:319: info: RVV enabled, VLEN = 256 bits, ELEN = 64 bits
+src/arch/riscv/linux/se_workload.cc:73: warn: Unknown operating system; assuming Linux.
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+system.remote_gdb: Listening for connections on port 7000
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 25.0.0.1
+gem5 compiled Mar  9 2026 04:44:55
+gem5 started Mar 31 2026 13:19:04
+gem5 executing on OM-MAHESHWARI, pid 2278
+command line: /mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt /mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/configs/deprecated/example/se.py --cmd /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/sw/fir16_baseline_64.elf --cpu-type TimingSimpleCPU
+
+**** REAL SIMULATION ****
+src/sim/faults.cc:102: panic: panic condition !handled && !tc->getSystemPtr()->trapToGdb(GDBSignal::SEGV, tc->contextId()) occurred: Page table fault when accessing virtual address 0xfff8
+Memory Usage: 651916 KBytes
+Program aborted at tick 371000
+--- BEGIN LIBC BACKTRACE ---
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(_ZN4gem515print_backtraceEv+0x30)[0x55cccc3aa830]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(_ZN4gem512abortHandlerEi+0x4c)[0x55cccc3d249c]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x7f05e167d330]
+/lib/x86_64-linux-gnu/libc.so.6(pthread_kill+0x11c)[0x7f05e16d6b2c]
+/lib/x86_64-linux-gnu/libc.so.6(gsignal+0x1e)[0x7f05e167d27e]
+/lib/x86_64-linux-gnu/libc.so.6(abort+0xdf)[0x7f05e16608ff]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(+0xee9495)[0x55cccab1e495]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(_ZN4gem521GenericPageTableFault6invokeEPNS_13ThreadContextERKNS_14RefCountingPtrINS_10StaticInstEEE+0xf5)[0x55cccc445945]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(_ZN4gem513BaseSimpleCPU9advancePCERKSt10shared_ptrINS_9FaultBaseEE+0xdc)[0x55cccb75caac]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(_ZN4gem515TimingSimpleCPU11advanceInstERKSt10shared_ptrINS_9FaultBaseEE+0xc0)[0x55cccb752b70]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(_ZN4gem515TimingSimpleCPU17finishTranslationEPNS_21WholeTranslationStateE+0x11e)[0x55cccb75624e]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(_ZN4gem515DataTranslationIPNS_15TimingSimpleCPUEE6finishERKSt10shared_ptrINS_9FaultBaseEERKS4_INS_7RequestEEPNS_13ThreadContextENS_7BaseMMU4ModeE+0xf9)[0x55cccb759df9]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(_ZN4gem58RiscvISA3TLB15translateTimingERKSt10shared_ptrINS_7RequestEEPNS_13ThreadContextEPNS_7BaseMMU11TranslationENS9_4ModeE+0xb2)[0x55cccabce4e2]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(_ZN4gem515TimingSimpleCPU8writeMemEPhjmNS_5FlagsImEEPmRKSt6vectorIbSaIbEE+0x73e)[0x55cccb757c6e]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(_ZN4gem517SimpleExecContext8writeMemEPhjmNS_5FlagsImEEPmRKSt6vectorIbSaIbEE+0x5c)[0x55cccb75e18c]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(_ZN4gem514writeMemTimingILNS_9ByteOrderE1ENS_11ExecContextEmEESt10shared_ptrINS_9FaultBaseEEPT0_PNS_5trace10InstRecordET1_mNS_5FlagsImEEPm+0x7a)[0x55cccb29ccca]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(_ZNK4gem512RiscvISAInst6C_sdsp11initiateAccEPNS_11ExecContextEPNS_5trace10InstRecordE+0x69)[0x55cccb185799]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(_ZN4gem515TimingSimpleCPU14completeIfetchEPNS_6PacketE+0x126)[0x55cccb7537a6]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(_ZN4gem510EventQueue10serviceOneEv+0x155)[0x55cccc3c0175]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(_ZN4gem59doSimLoopEPNS_10EventQueueE+0x70)[0x55cccc3f1c20]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(_ZN4gem58simulateEm+0x25e)[0x55cccc3f23be]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(+0x26f3ac0)[0x55cccc328ac0]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(+0xf0cb0e)[0x55cccab41b0e]
+/lib/x86_64-linux-gnu/libpython3.12.so.1.0(+0x1df4b8)[0x7f05e22a04b8]
+/lib/x86_64-linux-gnu/libpython3.12.so.1.0(_PyObject_Call+0x5c)[0x7f05e224585c]
+/lib/x86_64-linux-gnu/libpython3.12.so.1.0(_PyEval_EvalFrameDefault+0x8ec)[0x7f05e21dadec]
+/lib/x86_64-linux-gnu/libpython3.12.so.1.0(PyEval_EvalCode+0x20f)[0x7f05e236191f]
+/lib/x86_64-linux-gnu/libpython3.12.so.1.0(+0x29c8b0)[0x7f05e235d8b0]
+/lib/x86_64-linux-gnu/libpython3.12.so.1.0(+0x1dfadc)[0x7f05e22a0adc]
+/lib/x86_64-linux-gnu/libpython3.12.so.1.0(PyObject_Vectorcall+0x5c)[0x7f05e2243b2c]
+/lib/x86_64-linux-gnu/libpython3.12.so.1.0(_PyEval_EvalFrameDefault+0x40ee)[0x7f05e21de5ee]
+/mnt/c/Users/omdag/OneDrive/Desktop/fuzzy_risc_v/build/RISCV/gem5.opt(+0x26da2f0)[0x55cccc30f2f0]
+--- END LIBC BACKTRACE ---
+For more info on how to address this issue, please visit https://www.gem5.org/documentation/general_docs/common-errors/ 
+

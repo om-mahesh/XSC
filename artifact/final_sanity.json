@@ -1,0 +1,31 @@
+{
+  "generated_utc": "2026-04-13T08:54:09.693610+00:00",
+  "checks": [
+    {
+      "path": "artifact/env_manifest.json",
+      "exists": true,
+      "size": 1730
+    },
+    {
+      "path": "gem5/results/benchmark_matrix_v2.csv",
+      "exists": true,
+      "size": 2192
+    },
+    {
+      "path": "results/baseline_semantic_checksums.csv",
+      "exists": true,
+      "size": 1983
+    },
+    {
+      "path": "results/claim_trace.csv",
+      "exists": true,
+      "size": 16426
+    },
+    {
+      "path": "results/hw_cost/block_breakdown.csv",
+      "exists": true,
+      "size": 8403
+    }
+  ],
+  "all_pass": true
+}

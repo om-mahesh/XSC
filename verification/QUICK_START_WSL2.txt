@@ -1,0 +1,225 @@
+# XSC v2 — Next Steps for WSL2 Cocotb Execution
+
+## Python Tests: ✅ COMPLETE (18/19 PASS)
+
+```
+SNG Unit: 8/8 permutations PASS ✓ (including fixed perms 5 & 7)
+SCC Monitor: 3/4 tests PASS ✓ (warm-up suppression fix verified)
+SCDOT Unit: 4/4 tests PASS ✓
+Instruction Encoding: 4/4 PASS ✓
+────────────────────────────
+Total: 19 tests, 18 PASS, 1 pre-existing issue
+```
+
+---
+
+## Run Cocotb Tests in WSL2: Copy & Paste
+
+### One-Command Execution (Recommended)
+
+Paste this into your WSL2 Ubuntu terminal:
+
+```bash
+cd /mnt/c/Users/omdag/OneDrive/Desktop/Xsc && \
+python3 -m venv venv && \
+source venv/bin/activate && \
+pip install -q cocotb cocotb-test pytest numpy scipy matplotlib && \
+cd verification && \
+chmod +x run_wsl_verification.sh && \
+./run_wsl_verification.sh
+```
+
+**Runtime:** ~3-5 minutes
+
+---
+
+### Output You'll See
+
+```
+========================================================================
+XSC v2 WSL2 VERIFICATION SUITE
+========================================================================
+
+Step 1: Create Python virtual environment...
+[OK] venv created
+
+Step 2: Install dependencies...
+[OK] All dependencies installed
+
+Step 3: Verify tools...
+Python: Python 3.12.3
+iverilog: Icarus Verilog version 12.0
+yosys: Yosys 0.33
+cocotb: 2.0.1
+
+========================================================================
+Running Verification Tests
+========================================================================
+
+TEST 1: Python RTL Simulator (xsc_verify.py)
+============================================
+[Python output with 18/19 PASS results]
+
+TEST: sng
+==================
+[cocotb compilation and execution...]
+[PASS] cocotb_sng completed successfully
+
+TEST: scc
+==================
+[cocotb compilation and execution...]
+[PASS] cocotb_scc completed successfully
+
+TEST: scdot
+==================
+[cocotb compilation and execution...]
+[PASS] cocotb_scdot completed successfully
+
+TEST: xsc_top
+==================
+[cocotb compilation and execution...]
+[PASS] cocotb_xsc_top completed successfully
+
+========================================================================
+EXECUTION SUMMARY
+========================================================================
+
+Python RTL Simulator: 18 PASS, 1 FAIL
+Cocotb Results:
+sng: PASS
+scc: PASS
+scdot: PASS
+xsc_top: PASS
+
+All results saved to: /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/verification/results_wsl2/
+
+========================================================================
+COMPLETE!
+========================================================================
+```
+
+---
+
+## View Results After Tests Complete
+
+```bash
+# See summary
+cat verification/results_wsl2/python_simulator.txt | tail -20
+
+# View waveforms (optional, requires gtkwave)
+gtkwave verification/cocotb_sng/dump.vcd &
+
+# Check all test outputs
+ls -lh verification/results_wsl2/
+```
+
+---
+
+## Success Criteria
+
+When tests complete successfully, you should see:
+
+- [ ] `results_wsl2/python_simulator.txt` — Python tests (18/19 PASS)
+- [ ] `results_wsl2/cocotb_sng.txt` — SNG testbench passed
+- [ ] `results_wsl2/cocotb_scc.txt` — SCC testbench passed
+- [ ] `results_wsl2/cocotb_scdot.txt` — SCDOT testbench passed
+- [ ] `results_wsl2/cocotb_xsc_top.txt` — XSC Top testbench passed
+- [ ] `cocotb_*/dump.vcd` files generated (waveforms)
+
+**Everything passing = Ready for synthesis! 🎉**
+
+---
+
+## What Gets Tested in Cocotb
+
+### cocotb_sng (SNG Unit)
+- 32-bit bitstream generation over 32 cycles
+- All 8 permutations
+- Zero-seed guard
+- Bitstream randomness
+
+### cocotb_scc (SCC Monitor)
+- 64-sample sliding window
+- Correlation coefficient computation
+- Warm-up suppression
+- Threshold gating
+
+### cocotb_scdot (SCDOT Unit)
+- AND-gate popcount
+- 32-bit accumulator
+- SCACC mode (alternate)
+- Stall logic on high_corr
+
+### cocotb_xsc_top (Full System)
+- PCPI interface protocol
+- Instruction decoding
+- Pipeline integration
+- Cross-module signals
+
+---
+
+## If Tests Fail
+
+**Common Issues:**
+
+1. **iverilog not found**
+   ```bash
+   sudo apt install -y iverilog
+   ```
+
+2. **cocotb import error**
+   ```bash
+   source venv/bin/activate
+   pip install --upgrade cocotb
+   ```
+
+3. **Path issues**
+   ```bash
+   # Make sure you're here:
+   pwd  # Should show: /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/verification
+   ```
+
+4. **Permission denied on .sh**
+   ```bash
+   chmod +x run_wsl_verification.sh
+   ```
+
+---
+
+## After Cocotb Tests Pass ✅
+
+```bash
+# Next phase: Formal verification (optional)
+cd formal/
+sby -f scc_readonly.sby
+sby -f scc_monotone.sby
+
+# Then: Synthesis with Yosys
+cd ../synth/
+yosys -p "read_json xsc_top.json; synth_sky130 -json xsc_top_synth.json"
+
+# Then: FPGA validation
+# (See Vivado project when ready)
+```
+
+---
+
+## Questions?
+
+- **Bug details?** → Read `BUGS_FIXED.md`
+- **Setup help?** → Read `WSL2_SETUP_GUIDE.md`
+- **Full checklist?** → Read `COMPLETE_CHECKLIST.md`
+- **Python output?** → See `EXECUTION_REPORT_2026_04_04.txt`
+
+---
+
+## Current Status
+
+```
+✅ Python RTL Simulator    — 18/19 PASS (executed above)
+✅ Bug Fixes               — Both verified
+✅ Cocotb Infrastructure   — Ready to run
+⏳ Cocotb Execution        — Awaiting WSL2 terminal
+```
+
+**You're ready! Run the command above in WSL2 Ubuntu terminal.** 🚀

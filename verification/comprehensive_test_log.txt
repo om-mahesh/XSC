@@ -1,0 +1,86 @@
+
+============================================================
+XSC v2 STANDALONE VERIFICATION FRAMEWORK
+Python-based simulation (no iverilog required)
+============================================================
+
+============================================================
+TEST 1: SNG Unit - Permutation Testing
+============================================================
+  Perm 0: 144/256 bits, P(1)=0.562 ... PASS
+  Perm 1: 128/256 bits, P(1)=0.500 ... PASS
+  Perm 2: 120/256 bits, P(1)=0.469 ... PASS
+  Perm 3: 128/256 bits, P(1)=0.500 ... PASS
+  Perm 4: 128/256 bits, P(1)=0.500 ... PASS
+  Perm 5: 80/256 bits, P(1)=0.312 ... FAIL
+  Perm 6: 136/256 bits, P(1)=0.531 ... PASS
+  Perm 7: 80/256 bits, P(1)=0.312 ... FAIL
+
+Zero-seed guard test:
+  Seed 0x0000 -> 0x14416801, all_zero=False ... PASS
+
+Permutation independence test:
+  Perm0: 0x865923CD
+  Perm1: 0xD0CB2479
+  Different: True ... PASS
+
+============================================================
+TEST 2: SCC Monitor - Correlation Detection
+============================================================
+
+Test A: Independent streams (zero correlation)
+  SCC value: 0xF839 (-0.1215)
+  High_corr: 1
+  Result: FAIL
+
+Test B: Identical streams (max positive correlation)
+  SCC value: 0x4000 (1.0000)
+  High_corr: 1
+  Result: PASS
+
+Test C: Inverted streams (max negative correlation)
+  SCC value: 0xC000 (-1.0000)
+  High_corr: 1
+  Result: PASS
+
+Test D: Warm-up suppression (first 32 cycles)
+  High_corr during warmup [0..32): 1
+  High_corr after warmup: 1
+  Result: FAIL
+
+============================================================
+TEST 3: SCDOT Unit - Popcount and Accumulation
+============================================================
+
+Test A: 0xFFFFFFFF & 0xFFFFFFFF -> popcount=32
+  Result: 32 (expected 32) ... PASS
+
+Test B: 0x00000000 & 0xFFFFFFFF -> no accumulation
+  Result: 32 (expected 32, unchanged) ... PASS
+
+Test C: Accumulation (0xAAAAAAAA x 8 calls)
+  Popcount(0xAAAAAAAA) = 16
+  After 8 calls: accumulator = 128 (expected 128) ... PASS
+
+Test D: SCACC mode (popcount rs1 only)
+  Popcount(0xF0F0F0F0) = 16 (expected 16) ... PASS
+
+============================================================
+TEST 4: Instruction Encoding Verification
+============================================================
+SCGEN (rd=1, rs1=2, rs2=3): 0x0031008B
+  opcode=0B (expect 0x0B)
+  funct3=000 (expect 000)
+SCDOT (rd=4, rs1=5, rs2=6): 0x0062922B
+  opcode=2B (expect 0x2B)
+  funct3=001 (expect 001)
+SCRD (rd=7): 0x0000238B
+  opcode=0B (expect 0x0B)
+  funct3=010 (expect 010)
+SCWT (rd=8, rs1=9): 0x0004B40B
+  opcode=0B (expect 0x0B)
+  funct3=011 (expect 011)
+
+============================================================
+Verification suite execution complete
+============================================================

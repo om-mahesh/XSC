@@ -1,0 +1,4 @@
+# Placeholder — replace after hardware ILA export (Vivado: Hardware Manager → ILA → Export CSV).
+# Recommended probes (see picorv32_top ila_* ports / mark_debug nets): scc_reg, high_corr, pcpi_valid, pcpi_ready
+# Trigger: high_corr rising edge. Depth: 1024.
+sample,scc_reg_hex,high_corr,pcpi_valid,pcpi_ready

@@ -1,0 +1,54 @@
+Zynq PS bridge (USB UART + AXI GPIO) — build steps
+====================================================
+
+0) Digilent board files (recommended)
+   Copy the repo's new/board_files/* into
+   <Vivado>/data/boards/board_files/
+   (https://github.com/Digilent/vivado-boards). Then Vivado recognizes e.g.
+   digilentinc.com:zybo-z7-10:part0:1.2 and PS7 apply_board_preset works.
+
+1) FPGA (Vivado), from directory fpga/
+   vivado -mode batch -source create_zynq_project.tcl
+   vivado -mode batch -source build_zynq_bitstream.tcl
+
+2) Export hardware for Vitis (Vivado Tcl or GUI)
+   open_project ./vivado_xsc_zynq/xsc_zybo_zynq.xpr
+   write_hw_platform -fixed -include_bit -force -file ./export/xsc_zynq.xsa
+
+   After block-design changes, re-run create_zynq_project.tcl if needed, then in
+   xsc_ps_pl_wrapper.v verify AXI slave pin names match zynq_xsc_system_top.v
+   (e.g. S_AXI_HIL_awaddr vs s_axi_hil_0_*). Adjust the top if your Vivado build
+   uses different capitalization or a protocol-converter suffix.
+
+   In Vitis xparameters.h, set HIL_BASE to the S_AXI_HIL segment (see ps_bridge/main.c).
+
+3) Vitis
+   - New platform from xsc_zynq.xsa, standalone domain, generate BSP.
+   - New empty C app; replace its main with ps_bridge/main.c (or add as source).
+   - In generated xparameters.h, confirm:
+       XPAR_XUARTPS_1_DEVICE_ID (UART1 on MIO 48–49) or adjust UART_CFG_ID path in main.c
+       XPAR_AXI_GPIO_CTRL_0_DEVICE_ID
+       XPAR_AXI_GPIO_STAT_0_DEVICE_ID
+     If instance suffixes differ, edit main.c macros accordingly.
+
+4) Run on board
+   - Program FPGA + launch PS app (typical Zybo flow: JTAG run, or BOOT + SD after you add boot image).
+   - Use the UART COM port (same USB cable as JTAG; pick the COM port that is UART, not raw JTAG).
+
+   If the serial monitor is completely blank:
+   • Vivado "Program device" with ONLY the .bit configures PL; it does NOT run your C
+     application on the Cortex-A9. The USB-UART is on the PS, so you must Launch/Debug
+     the Vitis application (or boot an image that runs ps_bridge.elf). Silent COM with
+     only a programmed bitstream is expected.
+   • On Windows you may see two COM ports from the Zybo FTDI — try the other one.
+   • Terminal settings: 115200 8N1, no hardware flow control.
+   • After you run the Vitis app, you should see "ps_bridge: UART alive…" first.
+     If that line never appears, wrong COM or PS not running the ELF.
+     If it stops before "GPIO ctrl OK", PL bitstream likely not loaded before the PS
+     ran — in Vitis use a launch config that programs FPGA then runs the app, or program
+     the .bit in Vivado first then Reset PS and run again.
+
+5) HIL Python
+   run_hil_tests.py still expects TEST_1..TEST_5 lines from the PicoRV32 firmware UART.
+   After you add a mailbox or result registers in PL and teach ps_bridge to print that format,
+   you can reuse the script on the PS COM port.

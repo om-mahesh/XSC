@@ -1,0 +1,36 @@
+# Yosys Synthesis Script for XSC PCPI Wrapper
+# Target: SKY130 HD standard cells
+# Usage: yosys synth_xsc.ys
+
+# Read RTL sources
+read_verilog ../rtl/sng_unit.v
+read_verilog ../rtl/scc_monitor.v
+read_verilog ../rtl/scdot_unit.v
+read_verilog ../rtl/xsc_pcpi_wrapper.v
+
+# Elaborate and check hierarchy
+hierarchy -check -top xsc_pcpi_wrapper
+
+# Synthesize
+synth -top xsc_pcpi_wrapper -flatten
+
+# Technology mapping to SKY130 HD cells
+dfflibmap -liberty /home/om/.volare/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /home/om/.volare/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# Clean up
+opt_clean -purge
+
+# Reports
+stat -liberty /home/om/.volare/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+tee -o xsc_stats.rpt stat -liberty /home/om/.volare/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# Write gate-level netlist
+write_verilog xsc_netlist.v
+
+# Print summary
+log "============================================"
+log "  XSC Synthesis Complete"
+log "  Netlist: xsc_netlist.v"
+log "  Stats:   xsc_stats.rpt"
+log "============================================"

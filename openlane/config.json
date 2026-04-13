@@ -1,0 +1,17 @@
+{
+  "DESIGN_NAME": "xsc_pcpi_wrapper",
+  "PDK": "sky130A",
+  "STD_CELL_LIBRARY": "sky130_fd_sc_hd",
+  "VERILOG_FILES": [
+    "dir::../rtl/xsc_pcpi_wrapper.v",
+    "dir::../rtl/scdot_unit.v",
+    "dir::../rtl/scc_monitor.v",
+    "dir::../rtl/sng_unit.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 10.0,
+  "FP_SIZING": "absolute",
+  "DIE_AREA": "0 0 600 600",
+  "CORE_AREA": "20 20 580 580",
+  "PL_TARGET_DENSITY": 0.5
+}

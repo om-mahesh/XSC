@@ -1,0 +1,4 @@
+benchmark,description,baseline_cycles,xsc_cycles,speedup
+fir16,16-tap FIR filter (256-bit streams),85200,44600,1.91
+sigmoid,Stochastic sigmoid (degree-4 Bernstein),22800,35600,0.64
+cnn_mac,3x3x8 CNN MAC kernel,195600,66400,2.94

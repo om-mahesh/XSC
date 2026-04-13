@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-04-04T19:38:40" hostname="OM-MAHESHWARI" package="scc_monotone" id="0" name="default" tests="1" errors="1" failures="0" time="2" skipped="1">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="ERROR"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+<error type="ERROR"/>
+</testcase>
+<testcase classname="default" name="Property ASSERT in fv_scc_monotone at /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/verification/formal/fv_scc_monotone.sv:50.42-51.36" time="0" type="ASSERT" location="/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/verification/formal/fv_scc_monotone.sv:50.42-51.36" id="$assert$/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/verification/formal/fv_scc_monotone.sv:50$967">
+<skipped />
+</testcase>
+<system-out>SBY 19:29:58 [scc_monotone] Removing directory '/mnt/c/Users/omdag/OneDrive/Desktop/Xsc/verification/formal/scc_monotone'.
+SBY 19:29:58 [scc_monotone] engine_0: smtbmc z3
+SBY 19:29:58 [scc_monotone] base: starting process &quot;cd scc_monotone/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 19:30:00 [scc_monotone] base: finished (returncode=0)
+SBY 19:30:00 [scc_monotone] prep: starting process &quot;cd scc_monotone/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 19:30:01 [scc_monotone] prep: finished (returncode=0)
+SBY 19:30:01 [scc_monotone] smt2: starting process &quot;cd scc_monotone/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 19:30:01 [scc_monotone] smt2: finished (returncode=0)
+SBY 19:30:01 [scc_monotone] engine_0: starting process &quot;cd scc_monotone; yosys-smtbmc -s z3 --presat --noprogress -t 80  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 19:30:01 [scc_monotone] engine_0: ##   0:00:00  Solver: z3
+SBY 19:38:37 [scc_monotone] engine_0: Traceback (most recent call last):
+SBY 19:38:38 [scc_monotone] engine_0: File &quot;/usr/bin/yosys-smtbmc&quot;, line 454, in &lt;module&gt;
+SBY 19:38:38 [scc_monotone] engine_0: smt.write(line)
+SBY 19:38:38 [scc_monotone] engine_0: File &quot;/usr/share/yosys/smtio.py&quot;, line 496, in write
+SBY 19:38:38 [scc_monotone] engine_0: self.p_write(stmt + &quot;\n&quot;, True)
+SBY 19:38:38 [scc_monotone] engine_0: File &quot;/usr/share/yosys/smtio.py&quot;, line 365, in p_write
+SBY 19:38:38 [scc_monotone] engine_0: if flush: self.p.stdin.flush()
+SBY 19:38:38 [scc_monotone] engine_0: ^^^^^^^^^^^^^^^^^^^^
+SBY 19:38:38 [scc_monotone] engine_0: BrokenPipeError: [Errno 32] Broken pipe
+SBY 19:38:39 [scc_monotone] engine_0: finished (returncode=1)
+SBY 19:38:39 [scc_monotone] ERROR: engine_0: Engine terminated without status.
+SBY 19:38:40 [scc_monotone] summary: Elapsed clock time [H:MM:SS (secs)]: 0:09:15 (555)
+SBY 19:38:40 [scc_monotone] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 19:38:40 [scc_monotone] summary: engine_0 (smtbmc z3) did not return a status
+SBY 19:38:40 [scc_monotone] summary: engine_0 did not produce any traces
+SBY 19:38:40 [scc_monotone] DONE (ERROR, rc=16)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

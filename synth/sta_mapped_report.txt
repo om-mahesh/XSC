@@ -1,0 +1,91 @@
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _6883_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   2.0000    2.0000 ^ input external delay
+   0.0000    2.0000 ^ rst_n (in)
+   0.0000    2.0000 ^ _6883_/SET_B (sky130_fd_sc_hd__dfstp_2)
+             2.0000   data arrival time
+
+  10.0000   10.0000   clock clk (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+   0.0000   10.0000   clock reconvergence pessimism
+            10.0000 ^ _6883_/CLK (sky130_fd_sc_hd__dfstp_2)
+   0.1280   10.1280   library recovery time
+            10.1280   data required time
+-------------------------------------------------------------
+            10.1280   data required time
+            -2.0000   data arrival time
+-------------------------------------------------------------
+             8.1280   slack (MET)
+
+
+Startpoint: pcpi_rs1[25] (input port clocked by clk)
+Endpoint: _6928_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   2.0000    2.0000 v input external delay
+   0.0000    2.0000 v pcpi_rs1[25] (in)
+   0.0565    2.0565 ^ _5280_/Y (sky130_fd_sc_hd__nand2_1)
+   0.4075    2.4639 v _5286_/X (sky130_fd_sc_hd__xnor3_1)
+   0.3370    2.8009 ^ _5383_/Y (sky130_fd_sc_hd__a211oi_1)
+   0.1064    2.9073 v _5385_/Y (sky130_fd_sc_hd__nor2_1)
+   0.3924    3.2997 v _5391_/X (sky130_fd_sc_hd__xor3_1)
+   0.3737    3.6734 v _5429_/X (sky130_fd_sc_hd__maj3_1)
+   0.3736    4.0470 v _5441_/X (sky130_fd_sc_hd__xnor3_1)
+   0.1518    4.1988 v _5442_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.3837    4.5825 v _5451_/X (sky130_fd_sc_hd__maj3_1)
+   0.1339    4.7164 v _5462_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.1888    4.9052 ^ _5475_/Y (sky130_fd_sc_hd__mux2i_1)
+   0.2378    5.1430 ^ _5480_/X (sky130_fd_sc_hd__maj3_1)
+   0.1877    5.3307 ^ _5492_/X (sky130_fd_sc_hd__maj3_1)
+   0.0858    5.4165 v _5501_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.4651    5.8816 ^ _5509_/Y (sky130_fd_sc_hd__nor4b_1)
+   0.2050    6.0866 v _5523_/Y (sky130_fd_sc_hd__nand4_1)
+   0.3897    6.4763 ^ _5534_/Y (sky130_fd_sc_hd__nor4_1)
+   0.1993    6.6756 v _5549_/Y (sky130_fd_sc_hd__nand4_1)
+   0.4323    7.1079 ^ _5560_/Y (sky130_fd_sc_hd__nor4_1)
+   0.1730    7.2809 v _5570_/Y (sky130_fd_sc_hd__nand4_1)
+   0.4868    7.7677 ^ _5581_/Y (sky130_fd_sc_hd__nor4_1)
+   0.3368    8.1045 ^ _5590_/X (sky130_fd_sc_hd__and4_1)
+   0.0760    8.1806 v _5592_/Y (sky130_fd_sc_hd__nor3_1)
+   0.2938    8.4744 v _6135_/X (sky130_fd_sc_hd__a22o_1)
+   0.0000    8.4744 v _6928_/D (sky130_fd_sc_hd__dfrtp_1)
+             8.4744   data arrival time
+
+  10.0000   10.0000   clock clk (rise edge)
+   0.0000   10.0000   clock network delay (ideal)
+   0.0000   10.0000   clock reconvergence pessimism
+            10.0000 ^ _6928_/CLK (sky130_fd_sc_hd__dfrtp_1)
+  -0.1219    9.8781   library setup time
+             9.8781   data required time
+-------------------------------------------------------------
+             9.8781   data required time
+            -8.4744   data arrival time
+-------------------------------------------------------------
+             1.4037   slack (MET)
+
+
+wns max 0.00
+tns max 0.00
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             1.21e-03   4.47e-06   4.01e-09   1.21e-03  70.5%
+Combinational          3.16e-04   1.91e-04   4.76e-09   5.07e-04  29.5%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  1.53e-03   1.96e-04   8.77e-09   1.72e-03 100.0%
+                          88.6%      11.4%       0.0%

@@ -1,0 +1,12 @@
+[options]
+mode bmc
+depth 15
+
+[engines]
+abc bmc3
+
+[script]
+read_verilog -sv /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scwt_reg.sv
+read_verilog -sv /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/rtl/scc_monitor.sv
+read_verilog -sv /mnt/c/Users/omdag/OneDrive/Desktop/Xsc/verification/formal/fv_scc_readonly.sv
+prep -top fv_scc_readonly

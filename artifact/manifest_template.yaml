@@ -1,0 +1,35 @@
+project: XSC ICCAD 2026 revision
+workspace_root: c:/Users/omdag/OneDrive/Desktop/Xsc
+source:
+  branch: [PENDING_BRANCH]
+  commit: [PENDING_COMMIT_HASH]
+  dirty_tree: [PENDING_TRUE_FALSE]
+toolchain:
+  python: [AUTO_FROM_artifact/env_manifest.json]
+  riscv_gcc: [AUTO_FROM_artifact/env_manifest.json]
+  verilator: [AUTO_FROM_artifact/env_manifest.json]
+  yosys: [AUTO_FROM_artifact/env_manifest.json]
+  openlane: [PENDING_VERSION]
+  gem5: [PENDING_VERSION_AND_COMMIT]
+datasets:
+  - name: [PENDING_DATASET_NAME]
+    url: [PENDING_URL]
+    sha256: [PENDING_SHA256]
+seeds:
+  main_seed_file: configs/seeds_main.txt
+  policy_seed_file: configs/seeds_policy.txt
+outputs:
+  matrix_csv: gem5/results/benchmark_matrix_v2.csv
+  semantic_check_csv: results/baseline_semantic_checksums.csv
+  target_cycles_csv: results/target_cycles/verilator_cycles.csv
+  hw_breakdown_csv: results/hw_cost/block_breakdown.csv
+reproduce:
+  - make -C artifact phase0
+  - make -C artifact phase1
+  - make -C artifact phase2
+  - make -C artifact phase3
+  - make -C artifact phase4
+  - make -C artifact phase5
+  - make -C artifact phase6
+  - make -C artifact phase7
+  - make -C artifact phase8

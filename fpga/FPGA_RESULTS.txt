@@ -1,0 +1,70 @@
+XSC v2 on Zybo Z7010 (xc7z010clg400-1) — FPGA validation record
+================================================================
+Date: 2026-04-06
+Vivado: 2024.1
+Project: C:/Users/omdag/OneDrive/Desktop/Xsc/fpga/xsc_fpga.xpr
+Top: picorv32_xsc_top
+Bitstream: C:/Users/omdag/OneDrive/Desktop/Xsc/fpga/xsc_fpga.runs/impl_1/picorv32_xsc_top.bit
+
+Firmware: firmware.c built with riscv64-unknown-elf-gcc (WSL Ubuntu); firmware.hex in fpga/
+
+RTL note: xsc_top.sv exposes output port high_corr (and existing probe_*) for LED/UART bring-up.
+The wrapper picorv32_xsc_top.v connects all xsc_top outputs explicitly so Vivado elaborates cleanly.
+
+----------------------------------------------------------------------------
+UART self-test log (COM5 @ 115200 8N1, BTN0 = reset)
+----------------------------------------------------------------------------
+Status: NOT RUN IN AUTOMATION — confirm on hardware.
+
+Expected output after reset:
+  XSC v2 Hardware Test
+  ====================
+  T1:SCGEN:XXXXXXXX:PASS
+  T2:SCDOT:00000020:PASS
+  T3:SCACC:00000010:PASS
+  T4:SCRD:XXXXXXXX:OK
+  T5:ACC8x:00000080:PASS
+  T6:SCWT:XXXXXXXX:OK
+  DONE
+
+Record pass/fail here after PuTTY session:
+  T1 SCGEN : __________
+  T2 SCDOT : __________
+  T3 SCACC : __________
+  T4 SCRD  : __________
+  T5 ACC8x : __________
+  T6 SCWT  : __________
+
+----------------------------------------------------------------------------
+Utilization (report_utilization — routed design)
+Source file: fpga/utilization.txt
+----------------------------------------------------------------------------
+Slice LUTs:     1189 used / 17600 available = 6.76%
+Slice FFs:       835 used / 35200 available = 2.37%
+Block RAM tiles:  16 used / 60 available = 26.67%  (16x RAMB36E1)
+DSPs:              0 used / 80 available = 0.00%
+
+----------------------------------------------------------------------------
+Timing (report_timing_summary — routed design)
+Source file: fpga/timing.txt
+----------------------------------------------------------------------------
+Design timing summary (setup): WNS = +6.148 ns, TNS = 0.000 ns
+All user-specified timing constraints met (125 MHz clk125 / sys_clk_pin, 8 ns period).
+
+Achieved Fmax (using requested formula, clock_period and WNS in ns):
+  Fmax = 1000 / (clock_period - WNS) = 1000 / (8.000 - 6.148) ≈ 539.96 MHz
+  (This is a path-scaled headline from the positive-slack report; operational clock is 125 MHz input.)
+
+Implementation notes:
+  - DRC ZPS7-1: PL bitstream without PS7 block is expected for pure-PL JTAG programming; PL image still loads over JTAG.
+  - Methodology report flags many "non-clocked sequential" items related to generated clk50 domain vs XDC — design retains positive WNS on constrained sys_clk_pin paths.
+
+----------------------------------------------------------------------------
+Quick Tcl (programming, STEP 7)
+----------------------------------------------------------------------------
+open_hw_manager
+connect_hw_server
+open_hw_target
+set_property PROGRAM.FILE {C:/Users/omdag/OneDrive/Desktop/Xsc/fpga/xsc_fpga.runs/impl_1/picorv32_xsc_top.bit} [get_hw_devices xc7z010_0]
+program_hw_devices [get_hw_devices xc7z010_0]
+refresh_hw_device [get_hw_devices xc7z010_0]
